@@ -88,6 +88,16 @@ class Database {
     }
 
     static async EditProduct(id, name, description, responsible, brand, temperature, default_Days, userId) {
+        const existing = await prisma.products.findUnique({ where: { id: id } });
+
+        if (!existing) {
+            throw new Error("Produto não encontrado");
+        }
+
+        if (existing.userId !== userId) {
+            throw new Error("Você não tem permissão para editar este produto");
+        }
+
         const updated = await prisma.products.update({
             where: { id: id },
             data: {
@@ -100,11 +110,7 @@ class Database {
             }
         });
 
-        if (updated.userId !== userId) {
-            throw new Error("Você não tem permissão para editar este produto");
-        }
-
-        return updated; // 🔥 retorna o objeto atualizado
+        return updated;
     }
 
 
@@ -189,7 +195,7 @@ class Database {
                 })
             })
 
-            if(!productsCount || !labelCount || !labelCount_today){
+            if(productsCount == null || labelCount == null || labelCount_today == null){
                 return null;
             }
 

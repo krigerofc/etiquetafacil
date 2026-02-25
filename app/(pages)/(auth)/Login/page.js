@@ -71,8 +71,9 @@ export default function LoginPage() {
 
     const res = await fetch("/api/register",{
       method: "POST",
-      body: JSON.stringify({ 
-        email: Email, 
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: Email,
         password: Password,
         confirmpassword: ConfirmPassword,
         cnpj: Cnpj,
@@ -81,6 +82,7 @@ export default function LoginPage() {
     });
 
     const data = await res.json();
+    const msg = data.message || data.Message;
 
     if (res.ok){
       if(data.success == true){
@@ -90,12 +92,14 @@ export default function LoginPage() {
         SetMenu(0)
       }
       if(data.success == false){
-        SetStatus(data.message);
+        SetStatus(msg || "Erro ao registrar.");
         SetStatusType("");
         setTimeout(() => SetStatus(""), 4000);
       }
     } else{
-      console.log("ERROR: ERROR IN RESPONSE")
+      SetStatus(msg || "Erro ao conectar com o servidor.");
+      SetStatusType("");
+      setTimeout(() => SetStatus(""), 4000);
     }
   }
 

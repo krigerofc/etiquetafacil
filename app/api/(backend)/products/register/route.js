@@ -17,7 +17,7 @@ export async function POST(req) {
     return NextResponse.json({Message: "Algum campo excede o tamanho permitido.", success: false});
     }
 
-    const product = Database.CreateProduct({
+    const product = await Database.CreateProduct({
         name: name,
         description: description,
         responsible: responsible,

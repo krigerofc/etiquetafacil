@@ -8,7 +8,7 @@ export async function POST(req) {
         return NextResponse.json({message:"Erro ao deletar produto"})
     }
 
-    const deleted = Database.DeleteProduct(Id_product, userId);
+    const deleted = await Database.DeleteProduct(Id_product, userId);
     if(deleted){ 
         return NextResponse.json({message:'Produto deletado com sucesso', produto:deleted})
     }
